@@ -90,7 +90,7 @@ let
         "ROCM_CFLAGS=-O3 -ffast-math -g -fno-finite-math-only -pthread -D__HIP_PLATFORM_AMD__ -Wno-unused-command-line-argument --offload-arch=$(ROCM_ARCH) ${
           lib.concatMapStringsSep " " (p: "-I${lib.getDev p}/include") rocmInputs
         }"
-        "ROCM_LDLIBS=-lm -pthread ${rocmLinkFlags} -lhipblas -lhipblaslt -lrocblas"
+        "ROCM_LDLIBS=-lm -pthread ${rocmLinkFlags} -lhipblas -lhipblaslt -lrocblas -lamdhip64"
       ];
       cuda = [
         "NVCC=${lib.getExe' cudaPackages.cuda_nvcc "nvcc"}"
@@ -109,13 +109,13 @@ stdenv.mkDerivation (finalAttrs: {
         "metal"
       ]
     ) "-${backend}";
-  version = "0-unstable-2026-11-03";
+  version = "0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "antirez";
     repo = "ds4";
-    rev = "b3f50180ec2c7324892be1f50bc83555ccb8d5e7";
-    hash = "sha256-XccxnYqo33w1mNZNAMFx/rdPhO57lxQ/oKPGSyxzh0E=";
+    rev = "f9d70f7b2b962523c4d93624d1ff1651153031df";
+    hash = "sha256-zr5vKHiLJ7QWzAvvhYpduIp5TIL7VNbX98RAu5c/Ilk=";
   };
 
   __structuredAttrs = true;
